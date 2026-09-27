@@ -118,7 +118,7 @@ class SystemStatsWidget:
     def _load_arcmenu_settings(self):
         try:
             data_home = Path(os.environ.get('XDG_DATA_HOME', Path.home() / '.local/share'))
-            schema_dir = data_home / 'gnome-shell/extensions/arcmenu@arcmenu.com/schemas'
+            schema_dir = data_home / 'gnome-shell/extensions/hoangtutech-menu@hoangtutechnology.github.io/schemas'
             parent = Gio.SettingsSchemaSource.get_default()
             source = Gio.SettingsSchemaSource.new_from_directory(str(schema_dir), parent, False)
             schema = source.lookup('org.gnome.shell.extensions.arcmenu', False)

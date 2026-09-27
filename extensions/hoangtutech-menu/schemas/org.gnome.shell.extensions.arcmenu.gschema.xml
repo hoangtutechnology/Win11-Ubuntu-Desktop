@@ -693,7 +693,7 @@
           {'id': 'firefox.desktop'}, 
           {'id': 'org.gnome.Nautilus.desktop'}, 
           {'id': 'org.gnome.Terminal.desktop'},
-          {'id': 'gnome-extensions prefs arcmenu@arcmenu.com', 'name': 'HoangTuTech Menu Settings', 'icon': 'ArcMenu_ArcMenuIcon'}
+          {'id': 'gnome-extensions prefs hoangtutech-menu@hoangtutechnology.github.io', 'name': 'HoangTuTech Menu Settings', 'icon': 'ArcMenu_ArcMenuIcon'}
         ] 
       </default>
       <summary>Pinned Apps</summary>

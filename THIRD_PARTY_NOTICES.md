@@ -6,7 +6,7 @@ This repository is an integration and customization project by `hoangtutech`. Th
 
 - Upstream: [ArcMenu for GNOME](https://gitlab.com/arcmenu/ArcMenu)
 - Its code is bundled under GPL-2.0; the upstream license is retained in `extensions/hoangtutech-menu/LICENSE`. Original documentation and release notes are preserved as `UPSTREAM_README.md` and `UPSTREAM_RELEASENOTES.md` in that folder.
-- The GNOME extension ID remains `arcmenu@arcmenu.com` because GNOME settings and the extension schema use it. The extension's display name is **HoangTuTech Menu**.
+- The GNOME extension ID is `hoangtutech-menu@hoangtutechnology.github.io` to keep upstream updates separate. The ArcMenu settings schema and path are retained for preference compatibility. The extension's display name is **HoangTuTech Menu**.
 - The Windows-style menu, search, Task View, tray, and integration customizations in this fork are by `hoangtutech`.
 
 ## GTK theme

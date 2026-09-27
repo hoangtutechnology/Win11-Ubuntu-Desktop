@@ -19,12 +19,13 @@ install -m 644 "$ROOT_DIR/assets/icons/windows11-start.svg" "$DATA_HOME/icons/wi
 install -m 644 "$ROOT_DIR/assets/icons/windows11-search.svg" "$DATA_HOME/icons/windows11-search.svg"
 install -m 755 "$ROOT_DIR/src/system_stats_widget.py" "$USER_HOME/.local/bin/system_stats_widget.py"
 
-ARC_ID="arcmenu@arcmenu.com"
+ARC_ID="hoangtutech-menu@hoangtutechnology.github.io"
 ARC_SOURCE="$ROOT_DIR/extensions/hoangtutech-menu"
 ARC_DEST="$DATA_HOME/gnome-shell/extensions/$ARC_ID"
 ARC_BACKUP="$USER_HOME/.local/state/win11-ubuntu-desktop/backups/$ARC_ID-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$(dirname -- "$ARC_DEST")"
 if command -v gnome-extensions >/dev/null 2>&1; then
+  gnome-extensions disable arcmenu@arcmenu.com >/dev/null 2>&1 || true
   gnome-extensions disable "$ARC_ID" >/dev/null 2>&1 || true
 fi
 if [[ -d "$ARC_DEST" ]]; then

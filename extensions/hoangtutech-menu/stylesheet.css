@@ -599,6 +599,7 @@
     text-shadow: none !important;
 }
 
-#panel.dashtopanelMainPanel .system-status-icon {
+#panel.dashtopanelMainPanel .system-status-icon,
+#panel.dashtopanelMainPanel .win11-tray-overflow-icon {
     color: #000000 !important;
 }

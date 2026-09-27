@@ -323,7 +323,7 @@ export const ShortcutCommands = {
     MUSIC: 'ArcMenu_Music',
     PICTURES: 'ArcMenu_Pictures',
     VIDEOS: 'ArcMenu_Videos',
-    ARCMENU_SETTINGS: 'gnome-extensions prefs arcmenu@arcmenu.com',
+    ARCMENU_SETTINGS: 'gnome-extensions prefs hoangtutech-menu@hoangtutechnology.github.io',
     FOLDER: 'ArcMenu_Folder',
     OVERVIEW: 'ArcMenu_ActivitiesOverview',
     SHOW_APPS: 'ArcMenu_ShowAllApplications',

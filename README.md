@@ -8,7 +8,7 @@ A reusable GNOME desktop setup based on the configuration currently used on this
 
 - HoangTuTech-Win11 GTK theme package, based on Fluent GTK and Materia; upstream notices and licenses are retained.
 - HoangTuTech Win11 icon overlay, plus the custom Start and search icons; it inherits the separately installed Fluent icon theme.
-- HoangTuTech Menu, based on ArcMenu 73, with Windows-style search, Task View, and tray overflow. Its GNOME extension ID stays `arcmenu@arcmenu.com` for compatibility; upstream credit and GPL-2.0 license are retained.
+- HoangTuTech Menu, based on ArcMenu 73, with Windows-style search, Task View, and tray overflow. Its GNOME extension ID is `hoangtutech-menu@hoangtutechnology.github.io` to prevent upstream ArcMenu updates from overwriting the customizations; upstream credit and GPL-2.0 license are retained.
 - The CPU, Memory, Disk, and Ethernet desktop widget, including hide/restore and autostart.
 - A login script that enables Dash-to-Panel and HoangTuTech Menu and disables Ubuntu Dock when those extensions are installed.
 
@@ -54,7 +54,7 @@ The installer backs up an existing ArcMenu extension before replacing it, instal
 
 The panel's core appearance and placement are configured automatically. On a different monitor, Dash-to-Panel may need one manual adjustment in its preferences to arrange the taskbar buttons for that display's resolution.
 
-Log out and back in if the shell extensions do not refresh immediately. The resource monitor starts automatically on login.
+When migrating from the old ArcMenu identifier, log out and back in so GNOME discovers HoangTuTech Menu. The login script disables upstream ArcMenu and enables the custom menu. Existing ArcMenu preferences are preserved. Log out and back in if the shell extensions do not refresh immediately. The resource monitor starts automatically on login.
 
 ## Use
 
