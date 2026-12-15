@@ -603,3 +603,42 @@
 #panel.dashtopanelMainPanel .win11-tray-overflow-icon {
     color: #000000 !important;
 }
+
+/* HTT_WIN11_BADGE_AND_POPUP */
+#panel.dashtopanelMainPanel .panel-button StLabel {
+    color: #005FB8 !important;
+    background-color: rgba(0, 103, 192, 0.12) !important;
+    border: 1px solid rgba(0, 103, 192, 0.30) !important;
+    border-radius: 5px !important;
+    padding: 2px 8px !important;
+    margin: 5px 2px !important;
+    font-weight: 700 !important;
+    font-size: 9.5pt !important;
+}
+
+#panel.dashtopanelMainPanel .panel-button:hover StLabel,
+#panel.dashtopanelMainPanel .panel-button:checked StLabel {
+    background-color: #0067C0 !important;
+    border-color: #005A9E !important;
+    color: #FFFFFF !important;
+}
+
+#panel.dashtopanelMainPanel .panel-button.win11-search-button StLabel,
+#panel.dashtopanelMainPanel .panel-button.win11-search-button:hover StLabel,
+#panel.dashtopanelMainPanel .panel-button.win11-search-button:checked StLabel,
+#panel.dashtopanelMainPanel .win11-search-box-container StLabel,
+#panel.dashtopanelMainPanel .win11-search-entry,
+#panel.dashtopanelMainPanel .panel-button.clock-display StLabel,
+#panel.dashtopanelMainPanel .panel-button.clock-display:hover StLabel,
+#panel.dashtopanelMainPanel .panel-button.clock-display:checked StLabel,
+#panel.dashtopanelMainPanel .panel-button.clock-display .clock-display-box StLabel,
+#panel.dashtopanelMainPanel .clock-display StLabel,
+#panel.dashtopanelMainPanel .clock {
+    background-color: transparent !important;
+    border: none !important;
+    padding: 0 4px !important;
+    margin: 0 !important;
+    color: #111827 !important;
+    font-weight: 500 !important;
+    font-size: 9.5pt !important;
+}

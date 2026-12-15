@@ -342,6 +342,9 @@ class SystemStatsWidget:
         interface_suffix = f' ({iface})' if iface else ''
         self.ethernet.set_text(
             f'Ethernet{interface_suffix}: ↓ {format_rate(self._rx_rate)}   ↑ {format_rate(self._tx_rate)}')
+        if not getattr(self, '_placed_after_data', False):
+            self._placed_after_data = True
+            GLib.idle_add(self._place_top_right)
         return GLib.SOURCE_CONTINUE
 
 

@@ -4950,3 +4950,132 @@ StWidget.focused .app-grid-running-dot {
   box-shadow: 0 2px 3px 0 rgba(0, 0, 0, 0.1) !important;
   border-radius: 3px !important;
 }
+
+/* HTT_WIN11_CRISP_TASKBAR */
+#panel,
+#panel .panel-button,
+#panel .panel-button .clock-display,
+#panel .panel-button .clock,
+#panel .system-status-icon,
+#panel StLabel,
+#panel StIcon {
+  color: #111827 !important;
+  text-shadow: none !important;
+}
+
+#panel .panel-button:hover,
+#panel .panel-button:active,
+#panel .panel-button:checked {
+  background-color: rgba(15, 23, 42, 0.08) !important;
+  border-radius: 6px !important;
+}
+
+/* Windows 11 crisp language badge (vi / en) on Dash-to-Panel taskbar */
+#panel .panel-button StLabel {
+  color: #005FB8 !important;
+  background-color: rgba(0, 103, 192, 0.12);
+  border: 1px solid rgba(0, 103, 192, 0.30);
+  border-radius: 5px;
+  padding: 2px 8px;
+  margin: 4px 2px;
+  font-weight: 700;
+  font-size: 9.5pt;
+}
+
+#panel .panel-button:hover StLabel,
+#panel .panel-button:checked StLabel {
+  background-color: #0067C0;
+  border-color: #005A9E;
+  color: #FFFFFF !important;
+}
+
+/* Reset Search box & Clock so ONLY the keyboard indicator (vi/en) gets the blue pill badge */
+#panel .win11-search-button StLabel,
+#panel .win11-search-box-container StLabel,
+#panel .win11-search-entry,
+#panel .clock-display StLabel,
+#panel .clock-display .clock,
+#panel .clock {
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 4px !important;
+  margin: 0 !important;
+  color: #111827 !important;
+  font-weight: 500 !important;
+  font-size: 9.5pt !important;
+}
+
+#panel .win11-search-button:hover StLabel,
+#panel .clock-display:hover StLabel {
+  background-color: transparent !important;
+  border: none !important;
+  color: #111827 !important;
+}
+
+/* Windows 11 Fluent Popup Menu (Input source, Quick settings, Tray menus) */
+.popup-menu-boxpointer {
+  -arrow-border-radius: 10px;
+  -arrow-background-color: transparent;
+  -arrow-border-width: 0;
+  -arrow-rise: 0;
+}
+
+.popup-menu-content {
+  background-color: rgba(249, 251, 254, 0.97) !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.06) !important;
+  padding: 6px !important;
+  margin: 4px 6px 10px !important;
+  color: #111827 !important;
+}
+
+.popup-menu-item {
+  color: #111827 !important;
+  border-radius: 6px !important;
+  padding: 7px 12px !important;
+  margin: 1px 0 !important;
+  spacing: 10px !important;
+  font-size: 9.8pt !important;
+}
+
+.popup-menu-item:hover,
+.popup-menu-item.selected,
+.popup-menu-item:focus {
+  background-color: rgba(0, 103, 192, 0.10) !important;
+  color: #0F172A !important;
+}
+
+.popup-menu-item:active {
+  background-color: rgba(0, 103, 192, 0.18) !important;
+}
+
+.popup-menu-ornament {
+  color: #0067C0 !important;
+  icon-size: 14px;
+}
+
+.popup-separator-menu-item .popup-separator-menu-item-separator {
+  height: 1px;
+  margin: 4px 8px;
+  background-color: rgba(15, 23, 42, 0.09) !important;
+}
+
+/* Windows 11 Blue Toggle Switches (replaces Ubuntu orange) */
+.toggle-switch {
+  width: 40px !important;
+  height: 20px !important;
+  border: none !important;
+  background-color: transparent !important;
+  background-image: url("assets/win11-toggle-off.svg") !important;
+  background-size: 40px 20px !important;
+  background-repeat: no-repeat !important;
+}
+
+.toggle-switch:checked {
+  border: none !important;
+  background-color: transparent !important;
+  background-image: url("assets/win11-toggle-on.svg") !important;
+  background-size: 40px 20px !important;
+  background-repeat: no-repeat !important;
+}

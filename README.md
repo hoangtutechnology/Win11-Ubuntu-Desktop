@@ -10,7 +10,8 @@ A reusable GNOME desktop setup based on the configuration currently used on this
 - HoangTuTech Win11 icon overlay, plus the custom Start and search icons; it inherits the separately installed Fluent icon theme.
 - HoangTuTech Menu, based on ArcMenu 73, with Windows-style search, Task View, and tray overflow. Its GNOME extension ID is `hoangtutech-menu@hoangtutechnology.github.io` to prevent upstream ArcMenu updates from overwriting the customizations; upstream credit and GPL-2.0 license are retained.
 - The CPU, Memory, Disk, and Ethernet desktop widget (`HoangTuTech System Stats`), including hide/restore and autostart.
-- Automatic Dash-to-Panel installation and user-local schema configuration for GNOME Shell 45–50 (tested on Ubuntu 24.04 LTS / GNOME 46 and GNOME 50).
+- Automatic Dash-to-Panel installation, crisp light-taskbar dark text contrast (`user-theme` + `#EBF1F9` taskbar), Start button flush-left, Clock positioned at far right, and top-left Windows 11 desktop icon alignment (`start-corner: top-left`).
+- Automatic Google Chrome theme color alignment to Classic Light Blue (`system_theme: 0`, without adding bookmarks or extra shortcuts).
 - A login script that enables Dash-to-Panel and HoangTuTech Menu and disables Ubuntu Dock when those extensions are installed.
 - Optional Vietnamese desktop right-click menu translation helper (`scripts/install_ding_vi.sh`) for Ubuntu Desktop Icons NG.
 
@@ -27,7 +28,7 @@ The install script does not export this computer's app history, credentials, Cod
 On Ubuntu, the GTK widget dependency is available with:
 
 ```sh
-sudo apt install git curl unzip python3-gi gir1.2-gtk-3.0 bibata-cursor-theme libglib2.0-bin
+sudo apt install git curl unzip python3-gi gir1.2-gtk-3.0 bibata-cursor-theme libglib2.0-bin gnome-shell-extensions
 git clone https://github.com/vinceliuice/Fluent-icon-theme.git ~/Downloads/Fluent-icon-theme
 cd ~/Downloads/Fluent-icon-theme
 ./install.sh

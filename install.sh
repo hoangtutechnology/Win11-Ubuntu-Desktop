@@ -13,6 +13,10 @@ mkdir -p "$USER_HOME/.themes" "$DATA_HOME/icons" "$USER_HOME/.local/bin" \
 
 cp -a "$ROOT_DIR/assets/themes/HoangTuTech-Win11" "$USER_HOME/.themes/"
 cp -a "$ROOT_DIR/assets/icons/HoangTuTech-Win11" "$DATA_HOME/icons/"
+# Preserve official Google Chrome logo if installed locally instead of faded theme override
+if [[ -f /opt/google/chrome/product_logo_256.png ]]; then
+  find "$DATA_HOME/icons/Fluent"* "$DATA_HOME/icons/.Fluent"* -iname '*google-chrome*' -delete 2>/dev/null || true
+fi
 if command -v gtk-update-icon-cache >/dev/null 2>&1; then
   gtk-update-icon-cache -f "$DATA_HOME/icons/HoangTuTech-Win11" >/dev/null 2>&1 || true
 fi
@@ -26,6 +30,7 @@ ARC_DEST="$DATA_HOME/gnome-shell/extensions/$ARC_ID"
 ARC_BACKUP="$USER_HOME/.local/state/win11-ubuntu-desktop/backups/$ARC_ID-$(date +%Y%m%d-%H%M%S)"
 DTP_ID="dash-to-panel@jderose9.github.com"
 DTP_DEST="$DATA_HOME/gnome-shell/extensions/$DTP_ID"
+UT_ID="user-theme@gnome-shell-extensions.gcampax.github.com"
 mkdir -p "$(dirname -- "$ARC_DEST")"
 
 # Auto-install Dash-to-Panel matching current GNOME Shell version if missing
@@ -97,13 +102,34 @@ DESKTOP_WIDGET
 
 gsettings set org.gnome.desktop.interface gtk-theme 'HoangTuTech-Win11'
 gsettings set org.gnome.desktop.interface icon-theme 'HoangTuTech-Win11'
-if [[ -d /usr/share/icons/Bibata-Modern-Classic || -d "$DATA_HOME/icons/Bibata-Modern-Classic" ]]; then
+
+# Prefer white Windows-11-style cursor theme without overriding custom local Win11 cursors
+if [[ -d /usr/share/icons/Windows-11-Local || -d "$DATA_HOME/icons/Windows-11-Local" ]]; then
+  gsettings set org.gnome.desktop.interface cursor-theme 'Windows-11-Local'
+elif [[ -d /usr/share/icons/Bibata-Modern-Ice || -d "$DATA_HOME/icons/Bibata-Modern-Ice" ]]; then
+  gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Ice'
+elif [[ -d /usr/share/icons/Bibata-Modern-Classic || -d "$DATA_HOME/icons/Bibata-Modern-Classic" ]]; then
   gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Classic'
 else
-  printf 'Bibata-Modern-Classic cursor theme not found; keeping the current cursor.\n'
+  printf 'Windows 11 / Bibata cursor theme not found; keeping the current cursor.\n'
 fi
+
+# Align desktop icons from top-left downwards like Windows 11
 if gsettings list-schemas | grep -Fxq 'org.gnome.shell.extensions.ding'; then
+  gsettings set org.gnome.shell.extensions.ding start-corner 'top-left'
+  gsettings set org.gnome.shell.extensions.ding show-home true
   gsettings set org.gnome.shell.extensions.ding show-trash true
+fi
+
+# Enable User Themes extension so GNOME Shell loads HoangTuTech-Win11 crisp dark taskbar text
+if gnome-extensions list 2>/dev/null | grep -Fxq "$UT_ID"; then
+  gnome-extensions enable "$UT_ID" >/dev/null 2>&1 || true
+fi
+UT_SCHEMA_DIR="/usr/share/gnome-shell/extensions/$UT_ID/schemas"
+if [[ -d "$UT_SCHEMA_DIR" ]]; then
+  GSETTINGS_SCHEMA_DIR="$UT_SCHEMA_DIR" gsettings set org.gnome.shell.extensions.user-theme name 'HoangTuTech-Win11' || true
+elif gsettings list-schemas | grep -Fxq 'org.gnome.shell.extensions.user-theme'; then
+  gsettings set org.gnome.shell.extensions.user-theme name 'HoangTuTech-Win11' || true
 fi
 
 if gnome-extensions list 2>/dev/null | grep -Fxq "$DTP_ID"; then
@@ -150,15 +176,84 @@ if command -v gsettings >/dev/null 2>&1 && ([[ -n "$DTP_SCHEMA_DIR" ]] || gsetti
   apply_dtp set org.gnome.shell.extensions.dash-to-panel show-running-apps true
   apply_dtp set org.gnome.shell.extensions.dash-to-panel show-apps-icon-file "$DATA_HOME/icons/windows11-search.svg"
   apply_dtp set org.gnome.shell.extensions.dash-to-panel trans-use-custom-bg true
-  apply_dtp set org.gnome.shell.extensions.dash-to-panel trans-bg-color '#DDE8F5'
+  apply_dtp set org.gnome.shell.extensions.dash-to-panel trans-bg-color '#EBF1F9'
   apply_dtp set org.gnome.shell.extensions.dash-to-panel trans-use-custom-opacity true
-  apply_dtp set org.gnome.shell.extensions.dash-to-panel trans-panel-opacity 0.9
+  apply_dtp set org.gnome.shell.extensions.dash-to-panel trans-panel-opacity 0.94
   apply_dtp set org.gnome.shell.extensions.dash-to-panel trans-use-border true
   apply_dtp set org.gnome.shell.extensions.dash-to-panel trans-border-width 1
   apply_dtp set org.gnome.shell.extensions.dash-to-panel trans-border-use-custom-color true
   apply_dtp set org.gnome.shell.extensions.dash-to-panel trans-border-custom-color 'rgba(255,255,255,0.48)'
   apply_dtp set org.gnome.shell.extensions.dash-to-panel appicon-margin 4
   apply_dtp set org.gnome.shell.extensions.dash-to-panel appicon-padding 6
+  # Arrange taskbar elements like Windows 11: Start flush left (hide duplicate apps button), Clock at far right
+  if command -v python3 >/dev/null 2>&1; then
+    DTP_SCHEMA_DIR="$DTP_SCHEMA_DIR" python3 - <<'PY' || true
+import json, os, subprocess
+env = dict(os.environ)
+if env.get("DTP_SCHEMA_DIR"):
+    env["GSETTINGS_SCHEMA_DIR"] = env["DTP_SCHEMA_DIR"]
+raw = subprocess.check_output(
+    ["gsettings", "get", "org.gnome.shell.extensions.dash-to-panel", "panel-element-positions"],
+    env=env, text=True
+).strip()
+if raw.startswith("'") and raw.endswith("'"):
+    raw = raw[1:-1]
+try:
+    cfg = json.loads(raw)
+except Exception:
+    cfg = {}
+if not cfg:
+    cfg = {"0": [
+        {"element": "showAppsButton", "visible": False, "position": "stackedTL"},
+        {"element": "activitiesButton", "visible": False, "position": "stackedTL"},
+        {"element": "leftBox", "visible": True, "position": "stackedTL"},
+        {"element": "taskbar", "visible": True, "position": "stackedTL"},
+        {"element": "centerBox", "visible": True, "position": "stackedBR"},
+        {"element": "rightBox", "visible": True, "position": "stackedBR"},
+        {"element": "systemMenu", "visible": True, "position": "stackedBR"},
+        {"element": "dateMenu", "visible": True, "position": "stackedBR"},
+        {"element": "desktopButton", "visible": True, "position": "stackedBR"},
+    ]}
+else:
+    for mon, elems in cfg.items():
+        for e in elems:
+            if e.get("element") == "showAppsButton":
+                e["visible"] = False
+            if e.get("element") in ("systemMenu", "dateMenu", "rightBox"):
+                e["position"] = "stackedBR"
+        dm = [e for e in elems if e.get("element") == "dateMenu"]
+        others = [e for e in elems if e.get("element") != "dateMenu"]
+        out, inserted = [], False
+        for e in others:
+            if e.get("element") == "desktopButton" and dm:
+                out.extend(dm)
+                inserted = True
+            out.append(e)
+        if not inserted:
+            out.extend(dm)
+        cfg[mon] = out
+subprocess.run(
+    ["gsettings", "set", "org.gnome.shell.extensions.dash-to-panel", "panel-element-positions", json.dumps(cfg)],
+    env=env, check=False
+)
+PY
+  fi
+fi
+
+# Switch Google Chrome color theme only to Classic Light Blue (matches Windows 11 Chrome; adds no bookmarks or shortcuts)
+CHROME_PREFS="$CONFIG_HOME/google-chrome/Default/Preferences"
+if [[ -f "$CHROME_PREFS" ]] && command -v python3 >/dev/null 2>&1; then
+  python3 - "$CHROME_PREFS" <<'PY' || true
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1])
+data = json.loads(p.read_text(encoding="utf-8"))
+data.setdefault("extensions", {}).setdefault("theme", {})["system_theme"] = 0
+data["extensions"]["theme"].pop("id", None)
+data.setdefault("browser", {})["custom_chrome_frame"] = True
+data["browser"].setdefault("theme", {})["color_scheme2"] = 1
+data["browser"]["theme"]["is_grayscale2"] = False
+p.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+PY
 fi
 
 BOOKMARKS_FILE="$CONFIG_HOME/gtk-3.0/bookmarks"
