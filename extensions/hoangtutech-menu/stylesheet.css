@@ -605,6 +605,7 @@
 }
 
 /* HTT_WIN11_BADGE_AND_POPUP */
+/* 1. Windows 11 crisp language badge (vi / en) on taskbar */
 #panel.dashtopanelMainPanel .panel-button StLabel {
     color: #005FB8 !important;
     background-color: rgba(0, 103, 192, 0.12) !important;
@@ -623,17 +624,14 @@
     color: #FFFFFF !important;
 }
 
+#panel.dashtopanelMainPanel .panel-button .win11-search-box-container StLabel,
 #panel.dashtopanelMainPanel .panel-button.win11-search-button StLabel,
-#panel.dashtopanelMainPanel .panel-button.win11-search-button:hover StLabel,
-#panel.dashtopanelMainPanel .panel-button.win11-search-button:checked StLabel,
-#panel.dashtopanelMainPanel .win11-search-box-container StLabel,
-#panel.dashtopanelMainPanel .win11-search-entry,
-#panel.dashtopanelMainPanel .panel-button.clock-display StLabel,
-#panel.dashtopanelMainPanel .panel-button.clock-display:hover StLabel,
-#panel.dashtopanelMainPanel .panel-button.clock-display:checked StLabel,
-#panel.dashtopanelMainPanel .panel-button.clock-display .clock-display-box StLabel,
-#panel.dashtopanelMainPanel .clock-display StLabel,
-#panel.dashtopanelMainPanel .clock {
+#panel.dashtopanelMainPanel .panel-button .clock-display StLabel,
+#panel.dashtopanelMainPanel .panel-button:hover .clock-display StLabel,
+#panel.dashtopanelMainPanel .panel-button:checked .clock-display StLabel,
+#panel.dashtopanelMainPanel .panel-button .clock,
+#panel.dashtopanelMainPanel .panel-button:hover .clock,
+#panel.dashtopanelMainPanel .panel-button:checked .clock {
     background-color: transparent !important;
     border: none !important;
     padding: 0 4px !important;
@@ -641,4 +639,85 @@
     color: #111827 !important;
     font-weight: 500 !important;
     font-size: 9.5pt !important;
+}
+
+/* 2. Windows 11 Fluent Popup Menu (Input source, Quick Settings, Tray) */
+.popup-menu-content {
+    background-color: rgba(249, 251, 254, 0.97) !important;
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.06) !important;
+    padding: 6px !important;
+    color: #111827 !important;
+}
+
+.popup-menu-item {
+    color: #111827 !important;
+    border-radius: 6px !important;
+    padding: 7px 12px !important;
+    margin: 1px 0 !important;
+}
+
+.popup-menu-item:hover,
+.popup-menu-item.selected,
+.popup-menu-item:focus {
+    background-color: rgba(0, 103, 192, 0.10) !important;
+    color: #0F172A !important;
+}
+
+.popup-menu-ornament {
+    color: #0067C0 !important;
+}
+
+/* 3. Replace ALL Ubuntu orange accents (Quick Settings arrow, slider, toggles, calendar) with Windows 11 Blue */
+.quick-toggle:checked,
+.quick-menu-toggle .quick-toggle:checked,
+.quick-menu-toggle .quick-toggle-arrow:checked,
+.calendar .calendar-day.calendar-today {
+    background-color: #0067C0 !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+.quick-toggle:hover:checked,
+.quick-toggle:focus:checked,
+.quick-menu-toggle .quick-toggle:hover:checked,
+.quick-menu-toggle .quick-toggle-arrow:hover:checked,
+.quick-menu-toggle .quick-toggle-arrow:focus:checked,
+.calendar .calendar-day.calendar-today:hover {
+    background-color: #005A9E !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+.quick-menu-toggle .quick-toggle-arrow:checked {
+    border-left: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+
+.quick-slider .slider,
+.slider {
+    -barlevel-height: 4px !important;
+    -barlevel-background-color: rgba(15, 23, 42, 0.16) !important;
+    -barlevel-active-background-color: #0067C0 !important;
+    -barlevel-active-border-color: #0067C0 !important;
+    -barlevel-overdrive-color: #005A9E !important;
+    color: #0067C0 !important;
+}
+
+.toggle-switch {
+    width: 40px !important;
+    height: 20px !important;
+    border: none !important;
+    background-color: transparent !important;
+    background-image: url("assets/win11-toggle-off.svg") !important;
+    background-size: 40px 20px !important;
+    background-repeat: no-repeat !important;
+}
+
+.toggle-switch:checked {
+    border: none !important;
+    background-color: transparent !important;
+    background-image: url("assets/win11-toggle-on.svg") !important;
+    background-size: 40px 20px !important;
+    background-repeat: no-repeat !important;
 }

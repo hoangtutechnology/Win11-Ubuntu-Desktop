@@ -5079,3 +5079,37 @@ StWidget.focused .app-grid-running-dot {
   background-size: 40px 20px !important;
   background-repeat: no-repeat !important;
 }
+
+/* HTT_WIN11_QUICKSETTINGS_FIX */
+/* Unified Windows 11 Blue for Quick Settings toggles, arrow buttons, and sliders (no Ubuntu orange) */
+.quick-toggle:checked,
+.quick-menu-toggle .quick-toggle:checked,
+.quick-menu-toggle .quick-toggle-arrow:checked,
+.quick-toggle-menu-button:checked {
+  background-color: #0067C0 !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+}
+
+.quick-toggle:checked:hover,
+.quick-menu-toggle .quick-toggle:checked:hover,
+.quick-menu-toggle .quick-toggle-arrow:checked:hover,
+.quick-toggle-menu-button:checked:hover {
+  background-color: #005A9E !important;
+  color: #FFFFFF !important;
+}
+
+.quick-menu-toggle .quick-toggle-arrow:checked {
+  border-left: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+
+.quick-slider .slider,
+.slider {
+  -barlevel-height: 4px !important;
+  -barlevel-background-color: rgba(15, 23, 42, 0.16) !important;
+  -barlevel-active-background-color: #0067C0 !important;
+  -barlevel-active-border-color: #0067C0 !important;
+  -barlevel-overdrive-color: #005A9E !important;
+  -slider-handle-radius: 8px !important;
+  color: #0067C0 !important;
+}
