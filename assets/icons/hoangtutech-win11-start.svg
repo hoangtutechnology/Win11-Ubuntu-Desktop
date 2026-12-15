@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="win11start" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="62" y2="62">
+      <stop offset="0%" stop-color="#54C8FF"/>
+      <stop offset="35%" stop-color="#2AA9F8"/>
+      <stop offset="70%" stop-color="#0F8BE6"/>
+      <stop offset="100%" stop-color="#006EC8"/>
+    </linearGradient>
+  </defs>
+  <!-- Top-Left (outer TL rounded) -->
+  <path d="M 4.6 2 H 30.5 V 30.5 H 2 V 4.6 A 2.6 2.6 0 0 1 4.6 2 Z" fill="url(#win11start)"/>
+  <!-- Top-Right (outer TR rounded) -->
+  <path d="M 33.5 2 H 59.4 A 2.6 2.6 0 0 1 62 4.6 V 30.5 H 33.5 Z" fill="url(#win11start)"/>
+  <!-- Bottom-Left (outer BL rounded) -->
+  <path d="M 2 33.5 H 30.5 V 62 H 4.6 A 2.6 2.6 0 0 1 2 59.4 Z" fill="url(#win11start)"/>
+  <!-- Bottom-Right (outer BR rounded) -->
+  <path d="M 33.5 33.5 H 62 V 59.4 A 2.6 2.6 0 0 1 59.4 62 H 33.5 Z" fill="url(#win11start)"/>
+</svg>

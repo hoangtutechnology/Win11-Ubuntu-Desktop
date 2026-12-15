@@ -20,6 +20,7 @@ fi
 if command -v gtk-update-icon-cache >/dev/null 2>&1; then
   gtk-update-icon-cache -f "$DATA_HOME/icons/HoangTuTech-Win11" >/dev/null 2>&1 || true
 fi
+install -m 644 "$ROOT_DIR/assets/icons/hoangtutech-win11-start.svg" "$DATA_HOME/icons/hoangtutech-win11-start.svg"
 install -m 644 "$ROOT_DIR/assets/icons/windows11-start.svg" "$DATA_HOME/icons/windows11-start.svg"
 install -m 644 "$ROOT_DIR/assets/icons/windows11-search.svg" "$DATA_HOME/icons/windows11-search.svg"
 install -m 755 "$ROOT_DIR/src/system_stats_widget.py" "$USER_HOME/.local/bin/system_stats_widget.py"
@@ -150,8 +151,8 @@ fi
 
 GSETTINGS_SCHEMA_DIR="$ARC_DEST/schemas" gsettings set org.gnome.shell.extensions.arcmenu menu-layout '11'
 GSETTINGS_SCHEMA_DIR="$ARC_DEST/schemas" gsettings set org.gnome.shell.extensions.arcmenu menu-button-appearance 'Icon'
-GSETTINGS_SCHEMA_DIR="$ARC_DEST/schemas" gsettings set org.gnome.shell.extensions.arcmenu menu-button-icon "$DATA_HOME/icons/windows11-start.svg"
-GSETTINGS_SCHEMA_DIR="$ARC_DEST/schemas" gsettings set org.gnome.shell.extensions.arcmenu menu-button-icon-size 22
+GSETTINGS_SCHEMA_DIR="$ARC_DEST/schemas" gsettings set org.gnome.shell.extensions.arcmenu menu-button-icon "$DATA_HOME/icons/hoangtutech-win11-start.svg"
+GSETTINGS_SCHEMA_DIR="$ARC_DEST/schemas" gsettings set org.gnome.shell.extensions.arcmenu menu-button-icon-size 24
 GSETTINGS_SCHEMA_DIR="$ARC_DEST/schemas" gsettings set org.gnome.shell.extensions.arcmenu win11-resource-monitor-visible false
 
 DTP_SCHEMA_DIR=""
