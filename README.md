@@ -9,24 +9,25 @@ A reusable GNOME desktop setup based on the configuration currently used on this
 - HoangTuTech-Win11 GTK theme package, based on Fluent GTK and Materia; upstream notices and licenses are retained.
 - HoangTuTech Win11 icon overlay, plus the custom Start and search icons; it inherits the separately installed Fluent icon theme.
 - HoangTuTech Menu, based on ArcMenu 73, with Windows-style search, Task View, and tray overflow. Its GNOME extension ID is `hoangtutech-menu@hoangtutechnology.github.io` to prevent upstream ArcMenu updates from overwriting the customizations; upstream credit and GPL-2.0 license are retained.
-- The CPU, Memory, Disk, and Ethernet desktop widget, including hide/restore and autostart.
+- The CPU, Memory, Disk, and Ethernet desktop widget (`HoangTuTech System Stats`), including hide/restore and autostart.
+- Automatic Dash-to-Panel installation and user-local schema configuration for GNOME Shell 45–50 (tested on Ubuntu 24.04 LTS / GNOME 46 and GNOME 50).
 - A login script that enables Dash-to-Panel and HoangTuTech Menu and disables Ubuntu Dock when those extensions are installed.
+- Optional Vietnamese desktop right-click menu translation helper (`scripts/install_ding_vi.sh`) for Ubuntu Desktop Icons NG.
 
 The project integration, resource widget, setup scripts, and custom Windows-style additions are by `hoangtutech`. Bundled third-party code and assets remain identified with their original authors and licenses in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-The install script does not export this computer's app history, credentials, Codex state, or project bookmarks. It adds the generic `Ubuntu` root bookmark. A project bookmark can be supplied when installing.
+The install script does not export this computer's app history, credentials, Codex state, or private bookmarks. It adds the `HoangTuTech-Server` root bookmark and supports a custom project bookmark (`./install.sh /var/www HoangTuTech-Web`).
 
 ## Requirements
 
-- Ubuntu or another GNOME Shell desktop, tested against GNOME Shell 50 and GTK 3.
-- `python3-gi` and GTK 3 introspection bindings for the resource widget.
-- Dash-to-Panel installed. HoangTuTech Menu is included.
+- Ubuntu or another GNOME Shell desktop, tested on Ubuntu 24.04 LTS (GNOME Shell 46) and GNOME Shell 50 with GTK 3.
+- `python3-gi`, GTK 3 introspection bindings, `curl`, `unzip`, and `libglib2.0-bin` (Dash-to-Panel is auto-installed for your GNOME Shell version if missing; HoangTuTech Menu is included).
 - The Fluent base icon theme and Bibata-Modern-Classic cursor theme. They are separate dependencies; this repository contains the local Windows-style icon overlay.
 
 On Ubuntu, the GTK widget dependency is available with:
 
 ```sh
-sudo apt install git python3-gi gir1.2-gtk-3.0 bibata-cursor-theme
+sudo apt install git curl unzip python3-gi gir1.2-gtk-3.0 bibata-cursor-theme libglib2.0-bin
 git clone https://github.com/vinceliuice/Fluent-icon-theme.git ~/Downloads/Fluent-icon-theme
 cd ~/Downloads/Fluent-icon-theme
 ./install.sh
@@ -44,10 +45,16 @@ cd Win11-Ubuntu-Desktop
 ./install.sh
 ```
 
-To add a project folder to the Files sidebar at install time:
+To add a project folder (and optional custom label) to the Files sidebar at install time:
 
 ```sh
-./install.sh /path/to/project
+./install.sh /var/www HoangTuTech-Web
+```
+
+To also localize Ubuntu's Desktop Icons NG right-click menu to Vietnamese:
+
+```sh
+sudo bash scripts/install_ding_vi.sh
 ```
 
 The installer backs up an existing ArcMenu extension before replacing it, installs the branded theme and widget, applies the GNOME settings, and enables the desktop Trash icon. It preserves existing Files bookmarks.
