@@ -187,6 +187,8 @@ class ArcMenuAboutPage extends Adw.PreferencesPage {
         /* TRANSLATORS: 'PROJECT_NAME' project page*/
         const projectRow = this._createLinkRow(_('%s project page').format(PROJECT_NAME), `${metadata.url}`);
         infoGroup.add(projectRow);
+        const websiteRow = this._createLinkRow('Trang chủ HoangTuTech', 'https://hoangtutech.com', 'hoangtutech.com');
+        infoGroup.add(websiteRow);
 
         const reportIssueRow = this._createLinkRow(_('Report an Issue'), `${metadata.url}/issues`);
         infoGroup.add(reportIssueRow);
@@ -262,52 +264,30 @@ class ArcMenuAboutPage extends Adw.PreferencesPage {
         const creditsRow = this._createSubPageRow(_('Credits'), creditsSubPage);
         miscGroup.add(creditsRow);
 
+        const hoangTuTechGroup = new Adw.PreferencesGroup({
+            title: 'HoangTuTech',
+        });
+        creditsPage.add(hoangTuTechGroup);
+        hoangTuTechGroup.add(this._createLinkRow(
+            'HoangTuTech (hoangtutechnology)',
+            'https://github.com/hoangtutechnology/Win11-Ubuntu-Desktop',
+            'Tác giả tùy biến giao diện Windows 11, Việt hóa & tích hợp HoangTuTech Menu'
+        ));
+        hoangTuTechGroup.add(this._createLinkRow(
+            'Website HoangTuTech',
+            'https://hoangtutech.com',
+            'Trang chủ hệ sinh thái HoangTuTech'
+        ));
+
         const codeByGroup = new Adw.PreferencesGroup({
-            title: _('Brought to you by'),
+            title: 'Mã nguồn gốc (ArcMenu — GPL-2.0)',
         });
         creditsPage.add(codeByGroup);
-        const creditsRow1 = this._createLinkRow('Andrew Zaech (2019 - current)', 'https://gitlab.com/AndrewZaech', 'ArcMenu maintainer and developer');
-        codeByGroup.add(creditsRow1);
-        const creditsRow2 = this._createLinkRow('Andy C (2017 - 2020)', 'https://gitlab.com/LinxGem33', 'ArcMenu founder, maintainer, and digital art designer');
-        codeByGroup.add(creditsRow2);
-        const creditsRow3 = this._createLinkRow('Alexander Rüedlinger (2017)', 'https://github.com/lexruee', 'Developer');
-        codeByGroup.add(creditsRow3);
-
-        const historyGroup = new Adw.PreferencesGroup({
-            title: _('History'),
-        });
-        creditsPage.add(historyGroup);
-
-        const historyText = '<span size="small">ArcMenu was first released in 2017 by Andy C. The original ArcMenu project can be found <a href="https://gitlab.com/LinxGem33/Arc-Menu">here</a>.\n\n' +
-                            'In 2017, ArcMenu started as a fork of the Zorin menu extension by <a href="https://zorin.com/os/Zorin">Zorin OS</a>. ' +
-                            "As it's own separate project, ArcMenu rapidly began developing innovative features and quickly diverged " +
-                            'away from Zorin menu thanks to the works of <a href="https://gitlab.com/LinxGem33">Andy C</a>, ' +
-                            '<a href="https://gitlab.com/AndrewZaech">Andrew Zaech</a>, <a href="https://github.com/lexruee">Alexander Rüedlinger</a>, and other contributors. ' +
-                            "ArcMenu has been rewritten from the ground up since it's inception and has it's own separate, original, and unique code base, unrelated to that of Zorin menu.</span>";
-
-        const historyRow = new Adw.ActionRow({
-            title: historyText,
-            use_markup: true,
-        });
-        historyGroup.add(historyRow);
-
-        const contributionsByGroup = new Adw.PreferencesGroup({
-            title: _('Contributions by'),
-        });
-        creditsPage.add(contributionsByGroup);
-        const contributorsRow =  this._createLinkRow(_('Contributors'), 'https://gitlab.com/arcmenu/ArcMenu#contributors');
-        contributionsByGroup.add(contributorsRow);
-        const translatorsRow =  this._createLinkRow(_('Translators'), 'https://gitlab.com/arcmenu/ArcMenu#translators');
-        contributionsByGroup.add(translatorsRow);
-
-        const artworkByGroup = new Adw.PreferencesGroup({
-            title: _('Artwork by'),
-        });
-        creditsPage.add(artworkByGroup);
-        const andycArtworkRow =  this._createLinkRow('Andy C', 'https://gitlab.com/LinxGem33', 'ArcMenu logo and other ArcMenu icon assets');
-        artworkByGroup.add(andycArtworkRow);
-        const azArtworkRow =  this._createLinkRow('Andrew Zaech', 'https://gitlab.com/AndrewZaech', 'Modification and creation of some ArcMenu icon assets');
-        artworkByGroup.add(azArtworkRow);
+        codeByGroup.add(this._createLinkRow(
+            'ArcMenu Upstream',
+            'https://gitlab.com/arcmenu/ArcMenu',
+            'Andrew Zaech, Andy C, Alexander Rüedlinger & Contributors (GPL-2.0-or-later)'
+        ));
 
         const {subpage: legalSubPage, page: legalPage} = this._createSubPage(_('Legal'));
         const legalRow = this._createSubPageRow(_('Legal'), legalSubPage);

@@ -7,7 +7,6 @@ import GObject from 'gi://GObject';
 import * as Constants from './constants.js';
 
 import {AboutPage} from './settings/aboutPage.js';
-import {DonatePage} from './settings/donatePage.js';
 import {GeneralPage} from './settings/generalPage.js';
 import {MenuButtonPage} from './settings/menuButtonPage.js';
 import {MenuPage} from './settings/menuPage.js';
@@ -114,9 +113,6 @@ export default class ArcMenuPrefs extends ExtensionPreferences {
         window.add(menuButtonPage);
         window.pages.push(menuButtonPage);
 
-        const donatePage = new DonatePage(this.metadata);
-        window.add(donatePage);
-        window.pages.push(donatePage);
 
         const aboutPage = new AboutPage(settings, this.metadata, this.path);
         window.add(aboutPage);
@@ -152,7 +148,7 @@ export default class ArcMenuPrefs extends ExtensionPreferences {
         } else if (prefsVisiblePage === Constants.SettingsPage.GENERAL) {
             window.set_visible_page_name('GeneralPage');
         } else if (prefsVisiblePage === Constants.SettingsPage.DONATE) {
-            window.set_visible_page_name('DonatePage');
+            window.set_visible_page_name('AboutPage');
         } else if (prefsVisiblePage === Constants.SettingsPage.WHATS_NEW) {
             window.set_visible_page_name('AboutPage');
             const page = window.get_visible_page();
