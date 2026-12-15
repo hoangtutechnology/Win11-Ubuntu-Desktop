@@ -6,6 +6,7 @@ import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
+import Pango from 'gi://Pango';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 
@@ -13,6 +14,15 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import * as ShellEntry from 'resource:///org/gnome/shell/ui/shellEntry.js';
+
+
+const _EXT_DIR = Gio.File.new_for_uri(import.meta.url.split('?')[0]).get_parent().get_path();
+function getAssetIcon(filename, fallbackName) {
+    const path = `${_EXT_DIR}/assets/${filename}`;
+    if (GLib.file_test(path, GLib.FileTest.EXISTS))
+        return Gio.icon_new_for_string(path);
+    return Gio.icon_new_for_string(fallbackName);
+}
 
 function normalizeSearchText(value) {
     return String(value ?? '').toLowerCase()
@@ -66,8 +76,8 @@ export const Win11SearchBox = GObject.registerClass({
             this._entry.clutter_text.accessible_name = 'Tìm kiếm';
         this._searchIcon = new St.Icon({
             style_class: 'search-entry-icon',
-            icon_name: 'system-search-symbolic',
-            icon_size: 16,
+            gicon: getAssetIcon('win11-search-icon.svg', 'system-search-symbolic'),
+            icon_size: 18,
             accessible_name: 'Tìm kiếm',
         });
         this._entry.set_primary_icon(this._searchIcon);
@@ -641,8 +651,8 @@ export const Win11TaskViewButton = GObject.registerClass({
         this.set({x_expand: false, y_expand: false});
 
         const icon = new St.Icon({
-            icon_name: 'windows-task-view',
-            icon_size: 20,
+            gicon: getAssetIcon('win11-task-view.svg', 'windows-task-view'),
+            icon_size: 22,
             style_class: 'win11-task-view-icon',
             accessible_name: 'Chế độ xem tác vụ',
         });
@@ -1106,3 +1116,134 @@ export const Win11ResourceMonitor = GObject.registerClass({
         super.destroy();
     }
 });
+
+
+export class Win11ClockFormatter {
+    constructor(menuController) {
+        this._controller = menuController;
+        this._dateMenu = null;
+        this._clock = null;
+        this._label = null;
+        this._clockSignalId = 0;
+        this._textSignalId = 0;
+        this._idleId = 0;
+        this._retryId = 0;
+        this._retryCount = 0;
+        this._applying = false;
+        this._origAlignment = null;
+        this._origEllipsize = null;
+        this._attach();
+    }
+
+    _attach() {
+        const panel = this._controller?.panel ?? Main.panel;
+        const dateMenu = panel?.statusArea?.dateMenu ?? Main.panel?.statusArea?.dateMenu ?? null;
+        const clock = dateMenu?._clock ?? null;
+        const label = dateMenu?._clockDisplay ?? null;
+
+        if (!label || !clock) {
+            if (this._retryCount < 10) {
+                this._retryCount++;
+                this._retryId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 500, () => {
+                    this._retryId = 0;
+                    this._attach();
+                    return GLib.SOURCE_REMOVE;
+                });
+            }
+            return;
+        }
+
+        this._dateMenu = dateMenu;
+        this._clock = clock;
+        this._label = label;
+
+        try {
+            const clutterText = this._label.clutter_text;
+            this._origAlignment = clutterText.get_line_alignment();
+            this._origEllipsize = clutterText.get_ellipsize();
+            this._label.add_style_class_name('win11-clock-label');
+            this._clockSignalId = this._clock.connect_after('notify::clock', () => this._scheduleApply());
+            this._textSignalId = this._label.connect('notify::text', () => {
+                if (!this._applying)
+                    this._scheduleApply();
+            });
+            this._apply();
+            this._scheduleApply();
+        } catch (error) {
+            console.error('Win11ClockFormatter init error:', error);
+        }
+    }
+
+    _scheduleApply() {
+        if (this._idleId)
+            GLib.Source.remove(this._idleId);
+        this._idleId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            this._idleId = 0;
+            this._apply();
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _apply() {
+        if (!this._label || this._applying)
+            return;
+        this._applying = true;
+        try {
+            const now = GLib.DateTime.new_now_local();
+            const hour24 = now.get_hour();
+            const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
+            const minute = String(now.get_minute()).padStart(2, '0');
+            const ampm = hour24 < 12 ? 'AM' : 'PM';
+            const timeStr = `${hour12}:${minute} ${ampm}`;
+            const dateStr = `${now.get_month()}/${now.get_day_of_month()}/${now.get_year()}`;
+            const desired = `${timeStr}\n${dateStr}`;
+            const clutterText = this._label.clutter_text;
+            clutterText.set_line_alignment(Pango.Alignment.RIGHT);
+            clutterText.set_ellipsize(Pango.EllipsizeMode.NONE);
+            clutterText.set_single_line_mode(false);
+            if (this._label.get_text() !== desired)
+                this._label.set_text(desired);
+        } catch (error) {
+            console.error('Win11ClockFormatter apply error:', error);
+        } finally {
+            this._applying = false;
+        }
+    }
+
+    destroy() {
+        if (this._retryId) {
+            GLib.Source.remove(this._retryId);
+            this._retryId = 0;
+        }
+        if (this._idleId) {
+            GLib.Source.remove(this._idleId);
+            this._idleId = 0;
+        }
+        if (this._clockSignalId && this._clock) {
+            try { this._clock.disconnect(this._clockSignalId); } catch (_e) {}
+            this._clockSignalId = 0;
+        }
+        if (this._textSignalId && this._label) {
+            try { this._label.disconnect(this._textSignalId); } catch (_e) {}
+            this._textSignalId = 0;
+        }
+        if (this._label) {
+            this._applying = true;
+            try {
+                this._label.remove_style_class_name('win11-clock-label');
+                const clutterText = this._label.clutter_text;
+                if (this._origAlignment !== null)
+                    clutterText.set_line_alignment(this._origAlignment);
+                if (this._origEllipsize !== null)
+                    clutterText.set_ellipsize(this._origEllipsize);
+                if (this._clock)
+                    this._label.set_text(this._clock.clock);
+            } catch (_e) {}
+            this._applying = false;
+        }
+        this._label = null;
+        this._clock = null;
+        this._dateMenu = null;
+        this._controller = null;
+    }
+}

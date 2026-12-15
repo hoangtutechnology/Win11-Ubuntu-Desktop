@@ -151,8 +151,8 @@
 }
 
 .win11-search-box-container {
-    width: 216px;
-    padding: 0 3px;
+    width: 234px;
+    padding: 0 4px;
     background-color: transparent !important;
     box-shadow: none !important;
     border: none !important;
@@ -160,21 +160,22 @@
 
 .win11-search-entry,
 #win11-search-entry {
-    background-color: #ffffff !important;
-    border: 1px solid rgba(0, 0, 0, 0.16) !important;
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid rgba(0, 0, 0, 0.09) !important;
     border-radius: 16px !important;
-    padding: 2px 12px 2px 10px !important;
+    padding: 0 14px 0 12px !important;
     color: #1f1f1f !important;
     caret-color: #0067c0 !important;
     selection-background-color: #0078d4 !important;
     selected-color: #ffffff !important;
-    font-size: 13px !important;
-    width: 202px;
-    min-width: 202px;
-    max-width: 202px;
-    height: 34px;
-    margin: 4px 2px;
-    box-shadow: inset 0 -1px 1px rgba(0, 0, 0, 0.05) !important;
+    font-size: 13.5px !important;
+    font-weight: 400 !important;
+    width: 224px;
+    min-width: 224px;
+    max-width: 224px;
+    height: 32px;
+    margin: 6px 2px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06) !important;
 }
 
 .win11-search-entry:hover,
@@ -210,9 +211,10 @@
 .win11-search-entry .search-entry-icon,
 #win11-search-entry StIcon,
 #win11-search-entry .search-entry-icon {
-    icon-size: 16px;
-    padding-right: 6px;
-    color: #5f6368 !important;
+    icon-size: 18px;
+    padding-right: 2px;
+    margin-right: 0;
+    color: #1a1a1a !important;
 }
 
 .win11-search-entry:hover StIcon,
@@ -440,7 +442,7 @@
 
 .win11-task-view-button StIcon,
 .win11-task-view-icon {
-    icon-size: 20px;
+    icon-size: 22px;
 }
 
 .panel-button.win11-tray-overflow-button,
@@ -626,19 +628,33 @@
 
 #panel.dashtopanelMainPanel .panel-button .win11-search-box-container StLabel,
 #panel.dashtopanelMainPanel .panel-button.win11-search-button StLabel,
+#panel.dashtopanelMainPanel .panel-button.win11-search-button StLabel.hint-text,
+#panel.dashtopanelMainPanel .panel-button.win11-search-button:hover StLabel.hint-text {
+    background-color: transparent !important;
+    border: none !important;
+    padding: 0 0 0 2px !important;
+    margin: 0 !important;
+    color: #5C5C5C !important;
+    font-weight: 400 !important;
+    font-size: 10pt !important;
+}
+
 #panel.dashtopanelMainPanel .panel-button .clock-display StLabel,
 #panel.dashtopanelMainPanel .panel-button:hover .clock-display StLabel,
 #panel.dashtopanelMainPanel .panel-button:checked .clock-display StLabel,
 #panel.dashtopanelMainPanel .panel-button .clock,
 #panel.dashtopanelMainPanel .panel-button:hover .clock,
-#panel.dashtopanelMainPanel .panel-button:checked .clock {
+#panel.dashtopanelMainPanel .panel-button:checked .clock,
+#panel.dashtopanelMainPanel .panel-button .clock-display StLabel.win11-clock-label {
     background-color: transparent !important;
     border: none !important;
-    padding: 0 4px !important;
+    padding: 0 8px 0 4px !important;
     margin: 0 !important;
-    color: #111827 !important;
-    font-weight: 500 !important;
-    font-size: 9.5pt !important;
+    color: #1A1A1A !important;
+    font-weight: 400 !important;
+    font-size: 9pt !important;
+    line-height: 1.25 !important;
+    text-align: right !important;
 }
 
 /* 2. Windows 11 Fluent Popup Menu (Input source, Quick Settings, Tray) */

@@ -2,6 +2,7 @@ import {
     Win11ResourceMonitor,
     Win11SearchBox,
     Win11TaskViewButton,
+    Win11ClockFormatter,
     Win11TrayOverflowButton,
 } from './win11TaskbarExtras.js';
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
@@ -91,6 +92,9 @@ function installWin11TaskbarExtras(controller, classes, position, box) {
     }
     register('_taskViewButton', classes.TaskViewButton, 'ArcMenuTaskView', position + 2, box);
     register('_trayOverflowButton', classes.TrayOverflowButton, 'ArcMenuTrayOverflow', 0, 'right', false);
+    if (classes.ClockFormatter) {
+        try { controller._clockFormatter = new classes.ClockFormatter(controller); } catch (e) { console.error('Win11ClockFormatter error:', e); }
+    }
     // Disabled: the duplicate resource monitor is replaced by the local widget.
 }
 
@@ -105,6 +109,7 @@ export const MenuController = class {
         this._taskViewButton = null;
         this._trayOverflowButton = null;
         this._resourceMonitor = null;
+        this._clockFormatter = null;
         this._win11ExtrasRequestId = 0;
 
         // Allow other extensions and DBus command to open/close ArcMenu and Standalone Runner
@@ -568,6 +573,10 @@ export const MenuController = class {
                 try { this._resourceMonitor.destroy(); } catch (e) {}
                 this._resourceMonitor = null;
             }
+            if (this._clockFormatter) {
+                try { this._clockFormatter.destroy(); } catch (e) {}
+                this._clockFormatter = null;
+            }
             removeOrphanedWin11SearchBoxes();
             const extrasRequestId = ++this._win11ExtrasRequestId;
             const extrasUri = `file://${ArcMenuManager.extension.path}/win11TaskbarExtras.js?v=${Date.now()}`;
@@ -578,6 +587,7 @@ export const MenuController = class {
                     TaskViewButton: extras.Win11TaskViewButton || Win11TaskViewButton,
                     TrayOverflowButton: extras.Win11TrayOverflowButton || Win11TrayOverflowButton,
                     ResourceMonitor: extras.Win11ResourceMonitor || Win11ResourceMonitor,
+                    ClockFormatter: extras.Win11ClockFormatter || Win11ClockFormatter,
                 }, position, box);
             }, err => {
                 console.error('Error importing fresh win11TaskbarExtras:', err);
@@ -587,6 +597,7 @@ export const MenuController = class {
                     TaskViewButton: Win11TaskViewButton,
                     TrayOverflowButton: Win11TrayOverflowButton,
                     ResourceMonitor: Win11ResourceMonitor,
+                    ClockFormatter: Win11ClockFormatter,
                 }, position, box);
             }).catch(err => console.error('Error initializing Win11 taskbar extras:', err));
         }
@@ -613,6 +624,10 @@ export const MenuController = class {
         if (this._resourceMonitor) {
             this._resourceMonitor.destroy();
             this._resourceMonitor = null;
+        }
+        if (this._clockFormatter) {
+            try { this._clockFormatter.destroy(); } catch (e) {}
+            this._clockFormatter = null;
         }
     }
 
